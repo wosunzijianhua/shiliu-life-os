@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>石榴 ' S Life OS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边导航栏 -->
+        <aside class="sidebar">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="14" stroke="#2563EB" stroke-width="2"/>
+                    <path d="M10 16 L14 20 L22 12" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="logo-text">石榴 ' S Life OS</span>
+            </div>
+
+            <nav class="nav-menu">
+                <div class="nav-group">
+                    <div class="nav-group-title">首页</div>
+                    <a class="nav-item active" data-view="dashboard">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                        <span>首页</span>
+                    </a>
+                </div>
+
+                <div class="nav-group">
+                    <div class="nav-group-title">工具</div>
+                    <a class="nav-item" data-view="collect">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span>信息收集</span>
+                    </a>
+                    <a class="nav-item" data-view="plan">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <span>计划管理</span>
+                    </a>
+                    <a class="nav-item" data-view="diary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+                        <span>日记</span>
+                    </a>
+                </div>
+
+                <div class="nav-group">
+                    <div class="nav-group-title">其他</div>
+                    <a class="nav-item" data-view="settings">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        <span>设置</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="version">v1.0.0</span>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 首页 -->
+            <section class="view active" id="view-dashboard">
+                <div class="page-header">
+                    <h1 class="page-title">首页</h1>
+                    <div class="page-date" id="todayDate"></div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">今日待办</div>
+                        <div class="stat-value" id="statTodayTodo">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">本周任务</div>
+                        <div class="stat-value" id="statWeekTask">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">本月目标</div>
+                        <div class="stat-value" id="statMonthGoal">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">连续天数</div>
+                        <div class="stat-value" id="statStreak">0</div>
+                    </div>
+                </div>
+
+                <div class="priority-overview">
+                    <h3 class="section-title">优先级概览</h3>
+                    <div class="priority-grid">
+                        <div class="priority-card priority-q1" onclick="goToPlan('Q1')">
+                            <div class="priority-name">Q1</div>
+                            <div class="priority-desc">重要紧急</div>
+                            <div class="priority-count" id="q1Count">0</div>
+                        </div>
+                        <div class="priority-card priority-q2" onclick="goToPlan('Q2')">
+                            <div class="priority-name">Q2</div>
+                            <div class="priority-desc">重要不急</div>
+                            <div class="priority-count" id="q2Count">0</div>
+                        </div>
+                        <div class="priority-card priority-q3" onclick="goToPlan('Q3')">
+                            <div class="priority-name">Q3</div>
+                            <div class="priority-desc">紧急不重</div>
+                            <div class="priority-count" id="q3Count">0</div>
+                        </div>
+                        <div class="priority-card priority-q4" onclick="goToPlan('Q4')">
+                            <div class="priority-name">Q4</div>
+                            <div class="priority-desc">不急不重</div>
+                            <div class="priority-count" id="q4Count">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-columns">
+                    <div class="dashboard-col">
+                        <div class="col-header">
+                            <h3>今日任务</h3>
+                            <button class="btn btn-primary btn-sm" onclick="openModal('planModal'); setPlanPeriod('day')">+ 新增</button>
+                        </div>
+                        <div class="task-list" id="todayTaskList"></div>
+                    </div>
+                    <div class="dashboard-col">
+                        <div class="col-header">
+                            <h3>今日日程</h3>
+                            <input type="date" class="date-picker-sm" id="scheduleDate" value="">
+                        </div>
+                        <div class="schedule-timeline" id="scheduleTimeline"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 信息收集 -->
+            <section class="view" id="view-collect">
+                <div class="page-header">
+                    <h1 class="page-title">信息收集</h1>
+                    <button class="btn btn-primary" onclick="openCollectModal()">+ 新增收集</button>
+                </div>
+
+                <div class="toolbar">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="collectSearch" placeholder="搜索标题、内容、标签..." oninput="renderCollect()">
+                    </div>
+                    <select class="filter-select" id="collectTagFilter" onchange="renderCollect()">
+                        <option value="all">全部标签</option>
+                    </select>
+                    <select class="filter-select" id="collectTimeFilter" onchange="renderCollect()">
+                        <option value="all">全部时间</option>
+                        <option value="today">今天</option>
+                        <option value="week">本周</option>
+                        <option value="month">本月</option>
+                    </select>
+                </div>
+
+                <div class="timeline-container" id="collectTimeline"></div>
+            </section>
+
+            <!-- 计划管理 -->
+            <section class="view" id="view-plan">
+                <div class="page-header">
+                    <h1 class="page-title">计划管理</h1>
+                    <button class="btn btn-primary" onclick="openModal('planModal')">+ 新增计划</button>
+                </div>
+
+                <div class="plan-controls">
+                    <div class="period-tabs">
+                        <button class="period-tab active" data-period="day" onclick="switchPlanPeriod('day')">日计划</button>
+                        <button class="period-tab" data-period="week" onclick="switchPlanPeriod('week')">周计划</button>
+                        <button class="period-tab" data-period="month" onclick="switchPlanPeriod('month')">月计划</button>
+                        <button class="period-tab" data-period="year" onclick="switchPlanPeriod('year')">年计划</button>
+                    </div>
+
+                    <div class="view-mode-switch">
+                        <button class="view-mode-btn active" data-mode="timeline" onclick="switchPlanViewMode('timeline')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+                            时间轴视图
+                        </button>
+                        <button class="view-mode-btn" data-mode="list" onclick="switchPlanViewMode('list')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+                            列表视图
+                        </button>
+                    </div>
+
+                    <div class="layer-toggle" id="layerToggle" style="display:none;">
+                        <span class="layer-label">叠加层:</span>
+                        <button class="layer-btn" data-layer="day" onclick="toggleLayer('day')">日</button>
+                        <button class="layer-btn" data-layer="week" onclick="toggleLayer('week')">周</button>
+                        <button class="layer-btn" data-layer="month" onclick="toggleLayer('month')">月</button>
+                        <button class="layer-btn" data-layer="year" onclick="toggleLayer('year')">年</button>
+                    </div>
+
+                    <select class="filter-select" id="planPriorityFilter" onchange="renderPlan()">
+                        <option value="all">全部优先级</option>
+                        <option value="Q1">Q1 重要紧急</option>
+                        <option value="Q2">Q2 重要不急</option>
+                        <option value="Q3">Q3 紧急不重</option>
+                        <option value="Q4">Q4 不急不重</option>
+                    </select>
+                    <select class="filter-select" id="planStatusFilter" onchange="renderPlan()">
+                        <option value="all">全部状态</option>
+                        <option value="pending">未完成</option>
+                        <option value="completed">已完成</option>
+                    </select>
+                </div>
+
+                <div class="plan-timeline-view" id="planTimelineView"></div>
+                <div class="plan-list-view" id="planListView" style="display:none;"></div>
+            </section>
+
+            <!-- 日记 -->
+            <section class="view" id="view-diary">
+                <div class="page-header">
+                    <h1 class="page-title">日记</h1>
+                    <button class="btn btn-primary" onclick="openDiaryModal()">+ 写日记</button>
+                </div>
+
+                <div class="toolbar">
+                    <select class="filter-select" id="diaryCategoryFilter" onchange="renderDiary()">
+                        <option value="all">全部分类</option>
+                    </select>
+                    <input type="month" class="filter-select" id="diaryMonthFilter" onchange="renderDiary()">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="diarySearch" placeholder="搜索日记..." oninput="renderDiary()">
+                    </div>
+                </div>
+
+                <div class="diary-layout" id="diaryLayout"></div>
+            </section>
+
+            <!-- 设置 -->
+            <section class="view" id="view-settings">
+                <div class="page-header">
+                    <h1 class="page-title">设置</h1>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="settings-title">外观设置</h3>
+                    <div class="settings-row">
+                        <span>背景样式</span>
+                        <select class="filter-select" id="bgStyleSelect" onchange="changeBgStyle()">
+                            <option value="gradient">渐变蓝（默认）</option>
+                            <option value="custom">自定义图片</option>
+                        </select>
+                    </div>
+                    <div class="settings-row" id="customBgRow" style="display:none; flex-direction:column; align-items:flex-start; gap:10px;">
+                        <span>上传背景图片</span>
+                        <div style="display:flex; gap:10px; align-items:center; width:100%;">
+                            <input type="file" id="bgImageInput" accept="image/*" style="display:none;" onchange="handleBgUpload(event)">
+                            <button class="btn btn-outline btn-sm" onclick="document.getElementById('bgImageInput').click()">选择图片</button>
+                            <button class="btn btn-outline btn-sm" onclick="resetBg()">恢复默认</button>
+                        </div>
+                        <div class="bg-preview" id="bgPreview" style="width:100%; height:80px; border-radius:6px; border:1px solid var(--color-border); background-size:cover; background-position:center; display:none;"></div>
+                    </div>
+                    <div class="settings-row">
+                        <span>背景遮罩透明度</span>
+                        <input type="range" id="bgOverlayRange" min="20" max="80" value="55" oninput="changeBgOverlay(this.value)" style="flex:1; max-width:200px;">
+                    </div>
+                    <div class="settings-row">
+                        <span>玻璃模糊强度</span>
+                        <input type="range" id="bgBlurRange" min="4" max="24" value="14" oninput="changeBlur(this.value)" style="flex:1; max-width:200px;">
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="settings-title">数据管理</h3>
+                    <div class="settings-row">
+                        <span>导出数据</span>
+                        <button class="btn btn-outline btn-sm" onclick="exportData()">导出</button>
+                    </div>
+                    <div class="settings-row">
+                        <span>导入数据</span>
+                        <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importData(event)">
+                        <button class="btn btn-outline btn-sm" onclick="document.getElementById('importFile').click()">选择文件并导入</button>
+                    </div>
+                    <div class="settings-row danger">
+                        <span>清空所有数据</span>
+                        <button class="btn btn-danger btn-sm" onclick="clearAllData()">清空</button>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="settings-title">日记分类管理</h3>
+                    <div class="category-manager">
+                        <div class="category-add">
+                            <input type="text" id="newCategoryInput" placeholder="输入新分类名称">
+                            <button class="btn btn-primary btn-sm" onclick="addCategory()">+ 添加</button>
+                        </div>
+                        <div class="category-list" id="categoryList"></div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="settings-title">提醒设置</h3>
+                    <div class="settings-row">
+                        <span>每日早间提醒</span>
+                        <div class="switch-group">
+                            <input type="time" id="morningTime" value="08:00" class="time-input">
+                            <label class="switch">
+                                <input type="checkbox" id="morningPush" onchange="saveReminderSettings()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="settings-row">
+                        <span>每日晚间提醒</span>
+                        <div class="switch-group">
+                            <input type="time" id="eveningTime" value="21:00" class="time-input">
+                            <label class="switch">
+                                <input type="checkbox" id="eveningPush" onchange="saveReminderSettings()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="settings-row">
+                        <span>任务到期提醒</span>
+                        <div class="switch-group">
+                            <select id="reminderAdvance" class="filter-select">
+                                <option value="15">提前15分钟</option>
+                                <option value="30">提前30分钟</option>
+                                <option value="60">提前1小时</option>
+                            </select>
+                            <label class="switch">
+                                <input type="checkbox" id="taskPush" onchange="saveReminderSettings()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="settings-title">关于</h3>
+                    <div class="settings-row">
+                        <span>石榴 ' S Life OS</span>
+                        <span class="version-info">版本 1.0.0</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 信息收集弹窗 -->
+    <div class="modal-overlay" id="collectModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="collectModalTitle">新增收集</h3>
+                <button class="modal-close" onclick="closeModal('collectModal')">×</button>
+            </div>
+            <form id="collectForm" onsubmit="saveCollect(event)">
+                <input type="hidden" id="collectId">
+                <div class="form-group">
+                    <label>标题</label>
+                    <input type="text" id="collectTitle" required placeholder="给这条收集起个名字">
+                </div>
+                <div class="form-group">
+                    <label>上传文件（图片/视频，可多选）</label>
+                    <div class="upload-area" id="collectUploadArea" onclick="document.getElementById('collectFiles').click()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="36" height="36"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <p>点击或拖拽文件到此处上传</p>
+                        <input type="file" id="collectFiles" accept="image/*,video/*" multiple style="display:none;" onchange="handleCollectFiles(event)">
+                    </div>
+                    <div class="file-preview" id="collectFilePreview"></div>
+                </div>
+                <div class="form-group">
+                    <label>内容（文字）</label>
+                    <textarea id="collectContent" rows="5" placeholder="记录你的想法..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>标签</label>
+                    <div class="tags-input-container">
+                        <div class="tags-display" id="collectTagsDisplay"></div>
+                        <input type="text" id="collectTagInput" placeholder="输入标签后回车添加" onkeydown="handleTagInput(event, 'collect')">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>时间</label>
+                        <input type="datetime-local" id="collectTime">
+                    </div>
+                    <div class="form-group">
+                        <label>地点</label>
+                        <input type="text" id="collectLocation" placeholder="可选">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('collectModal')">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 计划弹窗 -->
+    <div class="modal-overlay" id="planModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>新增计划</h3>
+                <button class="modal-close" onclick="closeModal('planModal')">×</button>
+            </div>
+            <form id="planForm" onsubmit="savePlan(event)">
+                <input type="hidden" id="planId">
+                <div class="form-group">
+                    <label>计划周期</label>
+                    <select id="planPeriodSelect" required>
+                        <option value="day">日计划</option>
+                        <option value="week">周计划</option>
+                        <option value="month">月计划</option>
+                        <option value="year">年计划</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>计划名称</label>
+                    <input type="text" id="planName" required placeholder="写下你的计划...">
+                </div>
+                <div class="form-group">
+                    <label>详细描述</label>
+                    <textarea id="planDescription" rows="3" placeholder="详细说明（可选）"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>开始时间</label>
+                        <input type="datetime-local" id="planStartTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label>结束时间</label>
+                        <input type="datetime-local" id="planEndTime">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>优先级</label>
+                    <select id="planPriority">
+                        <option value="Q1">Q1 重要紧急</option>
+                        <option value="Q2" selected>Q2 重要不急</option>
+                        <option value="Q3">Q3 紧急不重</option>
+                        <option value="Q4">Q4 不急不重</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>关联标签</label>
+                    <div class="tags-input-container">
+                        <div class="tags-display" id="planTagsDisplay"></div>
+                        <input type="text" id="planTagInput" placeholder="输入标签后回车添加" onkeydown="handleTagInput(event, 'plan')">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('planModal')">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 日记弹窗 -->
+    <div class="modal-overlay" id="diaryModal">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h3>写日记</h3>
+                <button class="modal-close" onclick="closeModal('diaryModal')">×</button>
+            </div>
+            <form id="diaryForm" onsubmit="saveDiary(event)">
+                <input type="hidden" id="diaryId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>日期</label>
+                        <input type="date" id="diaryDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>时间</label>
+                        <input type="time" id="diaryTime" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>分类</label>
+                    <input type="text" id="diaryCategory" list="diaryCategoryList" placeholder="选择或新建分类">
+                    <datalist id="diaryCategoryList"></datalist>
+                </div>
+                <div class="form-group">
+                    <label>心情</label>
+                    <div class="emoji-picker" id="moodPicker">
+                        <button type="button" class="emoji-btn active" data-mood="😊">😊</button>
+                        <button type="button" class="emoji-btn" data-mood="😌">😌</button>
+                        <button type="button" class="emoji-btn" data-mood="😄">😄</button>
+                        <button type="button" class="emoji-btn" data-mood="😔">😔</button>
+                        <button type="button" class="emoji-btn" data-mood="😤">😤</button>
+                        <button type="button" class="emoji-btn" data-mood="🥰">🥰</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>天气</label>
+                    <div class="emoji-picker" id="weatherPicker">
+                        <button type="button" class="emoji-btn active" data-weather="☀️">☀️</button>
+                        <button type="button" class="emoji-btn" data-weather="☁️">☁️</button>
+                        <button type="button" class="emoji-btn" data-weather="🌧️">🌧️</button>
+                        <button type="button" class="emoji-btn" data-weather="❄️">❄️</button>
+                        <button type="button" class="emoji-btn" data-weather="🌈">🌈</button>
+                        <button type="button" class="emoji-btn" data-weather="⛈️">⛈️</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>评分</label>
+                    <div class="rating-picker" id="ratingPicker">
+                        <button type="button" class="star-btn" data-rating="1">⭐</button>
+                        <button type="button" class="star-btn" data-rating="2">⭐</button>
+                        <button type="button" class="star-btn" data-rating="3">⭐</button>
+                        <button type="button" class="star-btn" data-rating="4">⭐</button>
+                        <button type="button" class="star-btn" data-rating="5">⭐</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>标题</label>
+                    <input type="text" id="diaryTitle" required placeholder="今天的标题">
+                </div>
+                <div class="form-group">
+                    <label>编辑模式</label>
+                    <div class="editor-mode-tabs">
+                        <button type="button" class="editor-mode-btn active" data-mode="plain" onclick="switchEditorMode('plain')">纯文本</button>
+                        <button type="button" class="editor-mode-btn" data-mode="rich" onclick="switchEditorMode('rich')">富文本</button>
+                        <button type="button" class="editor-mode-btn" data-mode="markdown" onclick="switchEditorMode('markdown')">Markdown</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="rich-toolbar" id="richToolbar" style="display:none;">
+                        <button type="button" onclick="document.execCommand('bold')"><b>B</b></button>
+                        <button type="button" onclick="document.execCommand('italic')"><i>I</i></button>
+                        <button type="button" onclick="document.execCommand('underline')"><u>U</u></button>
+                        <button type="button" onclick="document.execCommand('insertUnorderedList')">• 列表</button>
+                        <button type="button" onclick="document.execCommand('insertOrderedList')">1. 列表</button>
+                    </div>
+                    <textarea id="diaryContentPlain" class="diary-editor" rows="6" required placeholder="记录今天的故事..."></textarea>
+                    <div id="diaryContentRich" class="diary-editor rich-editor" contenteditable="false" style="display:none; min-height:150px;" data-placeholder="记录今天的故事..."></div>
+                </div>
+                <div class="form-group">
+                    <label>地点</label>
+                    <input type="text" id="diaryLocation" placeholder="可选">
+                </div>
+                <div class="form-group">
+                    <label>上传图片/视频</label>
+                    <div class="upload-area" onclick="document.getElementById('diaryFiles').click()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="36" height="36"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <p>点击上传（可多选）</p>
+                        <input type="file" id="diaryFiles" accept="image/*,video/*" multiple style="display:none;" onchange="handleDiaryFiles(event)">
+                    </div>
+                    <div class="file-preview" id="diaryFilePreview"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('diaryModal')">取消</button>
+                    <button type="submit" class="btn btn-primary">保存日记</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
